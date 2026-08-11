@@ -1,7 +1,6 @@
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 
-// Pure markup, no hooks — stays a Server Component, same as the root layout.
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <Box

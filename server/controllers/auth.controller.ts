@@ -7,10 +7,6 @@ import { requireAuth, setSessionCookie, clearSessionCookie } from "../auth/sessi
 import { ApiError } from "../utils/ApiError";
 import { sendSuccess } from "../utils/apiResponse";
 
-// Same express-validator rules as produck-backend's auth.routes.ts. Chains
-// normally run as Express middleware against the real request; here they're
-// run directly against a `{ body }` object (all express-validator needs —
-// it never required an actual Express app) inside `runValidations` below.
 const signupValidators: ValidationChain[] = [
   body("name")
     .exists()
@@ -52,8 +48,6 @@ export async function signup(req: NextRequest) {
   await runValidations(signupValidators, body);
   const authtoken = await authService.signup(body);
 
-  // The JWT goes into an HttpOnly cookie, never into the response body —
-  // client-side JS (including this app's own) has no way to read it.
   const res = sendSuccess(null);
   setSessionCookie(res, authtoken);
   return res;
@@ -71,9 +65,6 @@ export async function login(req: NextRequest) {
 }
 
 export async function logout() {
-  // No auth check needed — clearing a cookie that may or may not exist is
-  // always safe, and requiring a valid session just to log out adds no
-  // security value.
   const res = sendSuccess(null);
   clearSessionCookie(res);
   return res;

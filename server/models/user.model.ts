@@ -31,8 +31,6 @@ const userSchema = new Schema<UserDocument>({
   },
 });
 
-// `models.user` avoids Mongoose's "Cannot overwrite model" error when this
-// module re-evaluates on Next.js dev hot reload.
 const User = models.user ?? model<UserDocument>("user", userSchema);
 
 export default User;

@@ -17,7 +17,6 @@ interface EditNoteFormProps {
   note: Note;
 }
 
-/** Same shape as CreateNoteForm, just pre-filled and calling useUpdateNote instead. */
 export function EditNoteForm({ note }: EditNoteFormProps) {
   const router = useRouter();
   const updateNote = useUpdateNote(note._id);

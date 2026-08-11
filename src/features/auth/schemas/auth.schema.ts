@@ -1,12 +1,5 @@
 import { z } from "zod";
 
-/**
- * Mirrors produck-backend's express-validator rules exactly (see
- * server/controllers/auth.controller.ts's `signupValidators`/`loginValidators`).
- * Validating client-side gives instant feedback, but the backend re-checks
- * everything and remains authoritative — this schema is a UX convenience,
- * not a replacement for that check.
- */
 export const registerSchema = z.object({
   name: z
     .string()
@@ -33,11 +26,6 @@ export const loginSchema = z.object({
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 
-// What the API actually returns — the trust boundary each service parses
-// the raw response through before anything else sees it. There's no schema
-// for the login/register response itself: the JWT now travels as an
-// HttpOnly cookie the backend sets directly, never as JSON the client
-// parses (see README "Authentication Architecture").
 export const userSchema = z.object({
   _id: z.string(),
   name: z.string(),

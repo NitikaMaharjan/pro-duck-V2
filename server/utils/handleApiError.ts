@@ -10,20 +10,6 @@ interface MongoDuplicateKeyError extends Error {
 const isDuplicateKeyError = (error: unknown): error is MongoDuplicateKeyError =>
   typeof error === "object" && error !== null && (error as { code?: number }).code === 11000;
 
-/**
- * Ported from produck-backend's `error.middleware.ts`. Express 5 forwards any
- * thrown/rejected error in a route handler to this kind of function
- * automatically; Next.js Route Handlers don't, so `withErrorHandling` below
- * calls this explicitly from a try/catch. The status/code mapping and its
- * precedence (ApiError → CastError → ValidationError → duplicate key →
- * malformed JSON → generic 500) is unchanged.
- *
- * One adaptation: produck-backend detected a malformed JSON body by checking
- * `err instanceof SyntaxError && 'body' in err`, a quirk of Express's
- * body-parser. Next's `await request.json()` throws a plain `SyntaxError`
- * with no `.body` property, so that check is loosened to `instanceof
- * SyntaxError`.
- */
 export function handleApiError(err: unknown): NextResponse {
   if (err instanceof ApiError) {
     return NextResponse.json(

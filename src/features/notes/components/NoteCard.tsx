@@ -24,12 +24,6 @@ interface NoteCardProps {
   note: Note;
 }
 
-/**
- * The one real use of `motion` in this app (see also src/features/notes,
- * README "Motion"): a small fade/slide-in on mount, not animation
- * everywhere. `whileHover`/page transitions etc. can follow this same
- * `motion.div` pattern if you add them later.
- */
 export function NoteCard({ note }: NoteCardProps) {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const deleteNote = useDeleteNote();

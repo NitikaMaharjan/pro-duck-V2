@@ -12,7 +12,6 @@ import { useAuth } from "../hooks/useAuth";
 import { ApiClientError } from "@/lib/api";
 import { getFieldErrorMessage } from "@/lib/utils/getFieldErrorMessage";
 
-/** Same shape as LoginForm — compare the two side by side. */
 export function RegisterForm() {
   const router = useRouter();
   const auth = useAuth();

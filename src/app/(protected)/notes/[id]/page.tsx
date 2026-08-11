@@ -12,8 +12,6 @@ interface EditNotePageProps {
   params: Promise<{ id: string }>;
 }
 
-// Server Component shell — `params` is a Promise in this Next.js version and
-// must be awaited (same pattern as the former app/example/[id]/page.tsx).
 export default async function EditNotePage({ params }: EditNotePageProps) {
   const { id } = await params;
 

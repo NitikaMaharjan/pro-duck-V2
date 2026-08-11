@@ -10,14 +10,6 @@ interface EditNoteSectionProps {
   id: string;
 }
 
-/**
- * This client component does the actual note fetch — not because the
- * server can't (the session cookie is server-readable), but for
- * consistency with the rest of the notes feature, which is entirely
- * TanStack-Query/client-driven and out of scope for the auth migration that
- * introduced cookies. Same split as the former
- * app/example/[id]/ExampleDetailSection.tsx.
- */
 export function EditNoteSection({ id }: EditNoteSectionProps) {
   const noteQuery = useNote(id);
 
@@ -33,8 +25,7 @@ export function EditNoteSection({ id }: EditNoteSectionProps) {
     if (noteQuery.error instanceof ApiClientError && noteQuery.error.status === 404) {
       notFound();
     }
-
-    // Anything else (403, network, 500) bubbles up to error.tsx.
+    
     throw noteQuery.error;
   }
 

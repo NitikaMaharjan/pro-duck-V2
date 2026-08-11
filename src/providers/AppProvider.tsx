@@ -11,9 +11,6 @@ interface AppProviderProps {
   initialThemeMode: ThemeMode;
 }
 
-// AuthProvider must sit inside QueryProvider — it calls useCurrentUser
-// (useQuery) and useQueryClient, both of which need a QueryClientProvider
-// above them in the tree.
 export default function AppProvider({ children, initialThemeMode, }: AppProviderProps) {
   return (
     <ThemeProvider initialMode={initialThemeMode}>

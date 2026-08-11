@@ -12,11 +12,6 @@ import { useAuth } from "../hooks/useAuth";
 import { ApiClientError } from "@/lib/api";
 import { getFieldErrorMessage } from "@/lib/utils/getFieldErrorMessage";
 
-/**
- * useForm is created right here, not behind a generic wrapper, so the whole
- * mechanic is visible in one place: default values → fields → Zod
- * validation on each field → handleSubmit → the login mutation → AuthProvider.
- */
 export function LoginForm() {
   const router = useRouter();
   const auth = useAuth();

@@ -23,8 +23,6 @@ export function CreateNoteForm() {
       tag: "",
     },
     onSubmit: async ({ value }) => {
-      // Blank optional fields are sent as `undefined` (omitted), not "", so
-      // the backend's own defaults ("General" tag, etc.) still apply.
       await createNote.mutateAsync({
         title: value.title,
         description: value.description.trim() ? value.description : undefined,
@@ -64,9 +62,6 @@ export function CreateNoteForm() {
           )}
         </form.Field>
 
-        {/* .unwrap() strips the schema's `.optional()` — the field's value is
-            always a string (never undefined, it defaults to ""), so the
-            validator's input type has to match that exactly. */}
         <form.Field name="description" validators={{ onChange: createNoteFormSchema.shape.description.unwrap() }}>
           {(field) => (
             <TextField

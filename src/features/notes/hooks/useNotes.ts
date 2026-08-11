@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import * as noteService from "../services/note.service";
 
-// Feature-scoped query keys, same pattern as features/auth/hooks/useCurrentUser.ts.
 export const noteKeys = {
   all: ["notes"] as const,
   list: () => [...noteKeys.all, "list"] as const,

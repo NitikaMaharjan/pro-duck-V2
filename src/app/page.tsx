@@ -4,8 +4,6 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { HomeActions } from "./HomeActions";
 
-// Server Component: static markup only. HomeActions (client) is the only
-// part that needs to know whether the visitor is signed in.
 export default function Home() {
   return (
     <Box

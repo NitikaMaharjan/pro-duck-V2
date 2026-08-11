@@ -12,12 +12,6 @@ import Brightness7Icon from "@mui/icons-material/Brightness7";
 import { useThemeMode } from "@/providers/ThemeProvider";
 import { useAuth } from "@/features/auth";
 
-/**
- * Only rendered inside `(protected)/layout.tsx`, so `useAuth()` here is
- * always past its loading check by the time this mounts. Logout now needs a
- * server round trip — only the server can clear an HttpOnly cookie — so
- * `handleLogout` awaits it before navigating away.
- */
 export function AppHeader() {
   const { mode, toggleTheme } = useThemeMode();
   const auth = useAuth();

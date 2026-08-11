@@ -3,8 +3,6 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 
-// Scoped to /notes/[id] — Next.js renders this instead of the root not-found
-// when `notFound()` is called from within this segment.
 export default function NoteNotFound() {
   return (
     <Stack spacing={2} sx={{ py: 6, alignItems: "center", textAlign: "center" }}>

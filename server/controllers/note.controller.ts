@@ -8,9 +8,6 @@ import { createNoteSchema, updateNoteSchema } from "../validators/note.validator
 import { ApiError } from "../utils/ApiError";
 import { sendSuccess } from "../utils/apiResponse";
 
-// Ported from produck-backend's `validateBody` middleware — same Zod schemas,
-// same "invalid body" error shape, called directly instead of chained via
-// `router.post(path, validateBody(schema), controller)`.
 async function parseBody<T>(req: NextRequest, schema: ZodType<T>): Promise<T> {
   const json = await req.json();
   const result = schema.safeParse(json);
