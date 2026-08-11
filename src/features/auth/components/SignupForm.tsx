@@ -6,16 +6,16 @@ import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Alert from "@mui/material/Alert";
-import { registerSchema } from "../schemas/auth.schema";
-import { useRegister } from "../hooks/useRegister";
+import { signupSchema } from "../schemas/auth.schema";
+import { useSignup } from "../hooks/useSignup";
 import { useAuth } from "../hooks/useAuth";
 import { ApiClientError } from "@/lib/api";
 import { getFieldErrorMessage } from "@/lib/utils/getFieldErrorMessage";
 
-export function RegisterForm() {
+export function SignupForm() {
   const router = useRouter();
   const auth = useAuth();
-  const registerMutation = useRegister();
+  const signupMutation = useSignup();
 
   const form = useForm({
     defaultValues: {
@@ -24,7 +24,7 @@ export function RegisterForm() {
       password: "",
     },
     onSubmit: async ({ value }) => {
-      await registerMutation.mutateAsync(value);
+      await signupMutation.mutateAsync(value);
       auth.login();
       router.push("/notes");
     },
@@ -39,15 +39,15 @@ export function RegisterForm() {
       }}
     >
       <Stack spacing={2}>
-        {registerMutation.isError && (
+        {signupMutation.isError && (
           <Alert severity="error">
-            {registerMutation.error instanceof ApiClientError
-              ? registerMutation.error.message
+            {signupMutation.error instanceof ApiClientError
+              ? signupMutation.error.message
               : "Something went wrong. Please try again."}
           </Alert>
         )}
 
-        <form.Field name="name" validators={{ onChange: registerSchema.shape.name }}>
+        <form.Field name="name" validators={{ onChange: signupSchema.shape.name }}>
           {(field) => (
             <TextField
               label="Name"
@@ -61,7 +61,7 @@ export function RegisterForm() {
           )}
         </form.Field>
 
-        <form.Field name="email" validators={{ onChange: registerSchema.shape.email }}>
+        <form.Field name="email" validators={{ onChange: signupSchema.shape.email }}>
           {(field) => (
             <TextField
               label="Email"
@@ -76,7 +76,7 @@ export function RegisterForm() {
           )}
         </form.Field>
 
-        <form.Field name="password" validators={{ onChange: registerSchema.shape.password }}>
+        <form.Field name="password" validators={{ onChange: signupSchema.shape.password }}>
           {(field) => (
             <TextField
               label="Password"

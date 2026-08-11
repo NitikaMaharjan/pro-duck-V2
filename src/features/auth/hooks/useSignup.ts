@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import * as authService from "../services/auth.service";
 
-export function useRegister() {
+export function useSignup() {
   return useMutation({
-    mutationFn: authService.register,
+    mutationFn: authService.signup,
   });
 }

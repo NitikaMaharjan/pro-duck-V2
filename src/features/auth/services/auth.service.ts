@@ -1,11 +1,11 @@
 import { apiClient } from "@/lib/api";
-import { userSchema, type LoginInput, type RegisterInput, type User } from "../schemas/auth.schema";
+import { userSchema, type LoginInput, type SignupInput, type User } from "../schemas/auth.schema";
 
 export async function login(input: LoginInput): Promise<void> {
   await apiClient.post("/auth/login", input);
 }
 
-export async function register(input: RegisterInput): Promise<void> {
+export async function signup(input: SignupInput): Promise<void> {
   await apiClient.post("/auth/signup", input);
 }
 

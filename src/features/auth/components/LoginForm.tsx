@@ -38,7 +38,6 @@ export function LoginForm() {
       }}
     >
       <Stack spacing={2}>
-        {/* API/server error — separate from the field-level Zod errors below */}
         {loginMutation.isError && (
           <Alert severity="error">
             {loginMutation.error instanceof ApiClientError

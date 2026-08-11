@@ -18,7 +18,7 @@ export default function LoginPage() {
       <LoginForm />
 
       <Typography variant="body2" color="text.secondary">
-        Don&apos;t have an account? <Link href="/register">Sign up</Link>
+        Don&apos;t have an account? <Link href="/signup">Sign up</Link>
       </Typography>
     </Stack>
   );

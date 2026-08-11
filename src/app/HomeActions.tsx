@@ -26,7 +26,7 @@ export function HomeActions() {
       <Button component={Link} href="/login" variant="contained" size="large">
         Log in
       </Button>
-      <Button component={Link} href="/register" variant="outlined" size="large">
+      <Button component={Link} href="/signup" variant="outlined" size="large">
         Sign up
       </Button>
     </Stack>
